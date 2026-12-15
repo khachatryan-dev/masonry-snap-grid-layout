@@ -99,15 +99,16 @@ each adapter.
 | `npm run format:check`  | Prettier                                                      |
 | `npm run check:arch`    | Layer boundaries and import cycles                            |
 | `npm run typecheck`     | Three compilers: `tsc`, the Angular config, and `vue-tsc`     |
-| `npm test`              | 272 tests across all four adapters                            |
-| `npm run build`         | Vite library build plus declarations                          |
+| `npm run test:coverage` | 272 tests and 98% line/statement/function coverage thresholds |
+| `npm run build`         | Vite library build, `tsc`, `vue-tsc` and shipped declarations |
 | `npm run size`          | Minified+gzipped budget per entry, including shared chunks    |
 | `npm run check:package` | Packs the tarball and verifies every export actually resolves |
 
-The last one exists because `masonry-snap-grid-layout/angular` shipped broken for
-several releases: it publishes TypeScript source importing across slices, and
-those slices were missing from `files`. Nothing in the working tree can reveal
-that — only the packed tarball can.
+The packed-tarball checks exist because `masonry-snap-grid-layout/angular` shipped
+broken for several releases: it publishes TypeScript source importing across
+slices, and those slices were missing from `files`. Nothing in the working tree
+can reveal that — only the packed tarball can. `publint` and `attw` extend that
+same check to package metadata and ESM type resolution.
 
 ## Testing notes
 

@@ -100,18 +100,18 @@ export function createItemObserver(options: ItemObserverOptions): ItemObserver {
     const settle = () => {
       if (!disposed) scheduler.schedule();
     };
-    const detachers: Array<() => void> = [];
-
     for (const img of pending) {
       img.addEventListener("load", settle, { once: true });
       img.addEventListener("error", settle, { once: true });
-      detachers.push(() => {
-        img.removeEventListener("load", settle);
-        img.removeEventListener("error", settle);
-      });
     }
 
-    imageCleanups.set(el, () => detachers.forEach((fn) => fn()));
+    // One cleanup closure per item instead of one per image.
+    imageCleanups.set(el, () => {
+      for (const img of pending) {
+        img.removeEventListener("load", settle);
+        img.removeEventListener("error", settle);
+      }
+    });
   };
 
   const dropImageListeners = (el: HTMLElement): void => {

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.vue.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationDir": "./dist/.vue-types",
+    "outDir": "./dist/.vue-types",
+    "module": "ESNext",
+    "moduleResolution": "Bundler"
+  }
+}

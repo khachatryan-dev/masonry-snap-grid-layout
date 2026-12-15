@@ -6,10 +6,57 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+No changes yet.
+
+## [1.4.0] — 2026-12-15
+
 No breaking changes to any adapter's public API. `core/model` internals changed
 shape — `computeVisibleIndices` now takes an explicit `count`, and
 `canVirtualize` no longer consults measurement state — but `core` is not a
 published entry point.
+
+### Added
+
+- **AI discovery docs** — `llms.txt` (short index), `llms-full.txt` (full API
+  reference), `docs/ai/SKILL.md` (integration playbook in Agent Skills format),
+  and `docs/ai/catalog.json` (machine-readable options and adapter support
+  matrix). All are generated from one source and shipped in the npm tarball, so
+  coding assistants can find and correctly use the package both online and in
+  `node_modules`.
+- **`AGENTS.md` and `.github/copilot-instructions.md`** — guidance for coding
+  agents working in this repository: core-first fixes, enforced layer
+  boundaries, and the exact verification commands.
+- **Release tooling** — `SECURITY.md`, `RELEASE.md`, GitHub issue forms,
+  `CODEOWNERS`, Dependabot config, and a tag-triggered release workflow with npm
+  provenance and generated release notes.
+- **`npm run docs:ai` / `npm run check:ai-docs`** — generate the AI docs and fail
+  CI if committed output drifts from the source.
+- **`npm run check:eval`** — fails if shipped source or build output ever uses
+  `eval()`, `Function()`, `execScript()`, or a string timer. It backs the
+  no-dynamic-execution promise in `SECURITY.md` and runs as part of `verify`.
+- **Reproducible CI and release checks** — `package-lock.json` is committed, all
+  workflows use `npm ci`, and CI audits production dependencies. `verify` now also
+  enforces coverage thresholds and runs `publint` and `attw` against the packed
+  package.
+- **Published Vue types** — the build now generates a declaration for the Vue SFC
+  and rewrites relative declaration imports to ESM-resolvable `.js` specifiers.
+
+### Changed
+
+- **Smaller output** — SSR and CSS-masonry grid rules are deduplicated in the
+  stylesheet (2.00 → 1.74 kB raw before the new reduced-motion rule; 1.89 kB
+  shipped), image listeners use one cleanup closure per
+  item instead of per image, and the tallest column is tracked during placement
+  instead of scanning the array again. Min+gzip per entry drops to 2.85 kB
+  (Vanilla), 3.67 kB (React) and 3.98 kB (Vue); budgets are tightened from 6 kB
+  to 4.5 kB. No public API changes.
+- **Package metadata** — `engines`, `funding`, `publishConfig`, AI discovery
+  keywords, and doc files added to `files`.
+- **Animation accessibility** — transform transitions are disabled under
+  `prefers-reduced-motion: reduce`.
+- **Release verification order** — `verify` now runs coverage, the no-eval guard,
+  `publint`, and packed ESM type checks alongside the existing gates. No public
+  API changed.
 
 ### Fixed
 

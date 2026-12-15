@@ -9,8 +9,9 @@
   box-sizing: border-box;
 }
 
-/* ── SSR / pre-layout: responsive CSS grid (visible on server) ─ */
-.msgl-container--ssr {
+/* ── SSR / pre-layout and CSS native masonry share one grid ─── */
+.msgl-container--ssr,
+.msgl-container--css {
   display: grid;
   grid-template-columns: repeat(
     auto-fill,
@@ -19,16 +20,9 @@
   gap: var(--msgl-gutter, 16px);
 }
 
-/* ── CSS native masonry mode ────────────────────────────────── */
+/* Native CSS masonry — progressively enhanced */
 .msgl-container--css {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(var(--msgl-min-col-width, 250px), 1fr)
-  );
-  /* Native CSS masonry — progressively enhanced */
   grid-template-rows: masonry;
-  gap: var(--msgl-gutter, 16px);
   align-content: start;
 }
 
@@ -58,4 +52,11 @@
 /* ── Transition animation (JS mode) ────────────────────────── */
 .msgl-item--animated {
   transition: transform var(--msgl-transition-duration, 400ms) ease;
+}
+
+/* Respect users who ask their OS to reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+  .msgl-item--animated {
+    transition: none;
+  }
 }

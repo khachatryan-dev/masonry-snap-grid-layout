@@ -44,7 +44,7 @@ When reporting a bug, please include:
 - Screenshots or code snippets if applicable
 - Your environment details (Node version, browser, OS)
 
-Create a new issue in the [GitHub Issues](https://github.com/yourusername/masonry-snap-grid-layout/issues) section.
+Create a new issue in the [GitHub Issues](https://github.com/khachatryan-dev/masonry-snap-grid-layout/issues) section.
 
 ---
 
@@ -67,8 +67,9 @@ Before submitting a PR:
 1. Fork the repository.
 2. Create a new branch with a descriptive name (e.g., `fix/resize-bug` or `feat/virtualization`).
 3. Make your changes following the code style and project conventions.
-4. Run all tests to ensure nothing is broken.
-5. Ensure your code passes linting and formatting.
+4. Run `npm run verify` — it includes tests, coverage thresholds, linting, formatting,
+   typechecks, the build, bundle budgets, and package-export checks.
+5. Commit `package-lock.json` with any dependency change so CI stays reproducible.
 6. Submit a pull request against the `main` branch.
 
 PR Description should include:
@@ -86,11 +87,11 @@ To set up the project locally:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/masonry-snap-grid-layout.git
+git clone https://github.com/khachatryan-dev/masonry-snap-grid-layout.git
 cd masonry-snap-grid-layout
 
-# Install dependencies
-npm install
+# Install dependencies from the committed lockfile
+npm ci
 
 # Run the development server
 npm run dev
@@ -106,13 +107,20 @@ We use Vitest for unit testing:
 
 ```bash
 # Run all tests
-npm run test
+npm test
 
 # Run tests in watch mode
-npm run test:watch
+npm run dev
+
+# Run tests with coverage thresholds
+npm run test:coverage
+
+# Run the complete CI gate locally
+npm run verify
 ```
 
-Add tests for any bug fixes or new features.
+Add tests for any bug fixes or new features. Coverage thresholds are enforced by
+`npm run verify`, so a new branch without a test can fail CI.
 
 ---
 

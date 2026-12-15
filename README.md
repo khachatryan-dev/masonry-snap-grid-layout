@@ -2,10 +2,34 @@
 
 # masonry-snap-grid-layout
 
-**Masonry grid layout for React, Vue 3, Angular, and Vanilla JS.**
+### Masonry that feels native to your stack
 
-Pinterest-style responsive image galleries with scroll virtualization and SSR.
-One framework-agnostic layout core. Four adapters. Zero dependencies.
+**Pinterest-style grids for React, Vue 3, Angular, and Vanilla JS.** One typed layout
+core. Four thin adapters. Zero runtime dependencies.
+
+**0 runtime deps · 4 adapters · SSR + virtualization · 272 tests · 99.4% coverage**
+
+<!-- Package -->
+
+[![npm version](https://img.shields.io/npm/v/masonry-snap-grid-layout?color=6366f1&labelColor=1e1b4b&style=flat-square)](https://www.npmjs.com/package/masonry-snap-grid-layout)
+[![npm downloads](https://img.shields.io/npm/dm/masonry-snap-grid-layout?color=6366f1&labelColor=1e1b4b&style=flat-square)](https://www.npmjs.com/package/masonry-snap-grid-layout)
+[![npm total downloads](https://img.shields.io/npm/dt/masonry-snap-grid-layout?color=6366f1&labelColor=1e1b4b&style=flat-square&label=total%20downloads)](https://www.npmjs.com/package/masonry-snap-grid-layout)
+[![jsDelivr hits](https://data.jsdelivr.com/v1/package/npm/masonry-snap-grid-layout/badge)](https://www.jsdelivr.com/package/npm/masonry-snap-grid-layout)
+[![minzipped size](https://img.shields.io/bundlephobia/minzip/masonry-snap-grid-layout?color=6366f1&labelColor=1e1b4b&style=flat-square&label=minzipped)](https://bundlephobia.com/package/masonry-snap-grid-layout)
+
+<!-- Quality -->
+
+[![GitHub stars](https://img.shields.io/github/stars/khachatryan-dev/masonry-snap-grid-layout?style=flat-square&labelColor=1e1b4b&color=6366f1)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/khachatryan-dev/masonry-snap-grid-layout?style=flat-square&labelColor=1e1b4b&color=6366f1)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/network/members)
+[![Contributors](https://img.shields.io/github/contributors/khachatryan-dev/masonry-snap-grid-layout?style=flat-square&labelColor=1e1b4b&color=6366f1)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/graphs/contributors)
+[![Tests](https://img.shields.io/badge/tests-272%20passed-6366f1?style=flat-square&labelColor=1e1b4b)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/actions)
+[![Coverage](https://img.shields.io/badge/coverage-99.4%25-6366f1?style=flat-square&labelColor=1e1b4b)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/khachatryan-dev/masonry-snap-grid-layout/publish.yml?style=flat-square&labelColor=1e1b4b&color=6366f1&label=CI)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/actions)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-0-6366f1?style=flat-square&labelColor=1e1b4b)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-first-6366f1?style=flat-square&labelColor=1e1b4b&logo=typescript&logoColor=white)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/tsconfig.json)
+[![Socket](https://badge.socket.dev/npm/package/masonry-snap-grid-layout/latest?style=flat-square&labelColor=1e1b4b&logo=socket&logoColor=white&color=6366f1)](https://socket.dev/npm/package/masonry-snap-grid-layout)
+[![AI-ready](https://img.shields.io/badge/llms.txt-ready-6366f1?style=flat-square&labelColor=1e1b4b)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/llms.txt)
+[![License: MIT](https://img.shields.io/badge/license-MIT-6366f1?style=flat-square&labelColor=1e1b4b)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/LICENSE)
 
 <picture>
   <source
@@ -19,30 +43,17 @@ One framework-agnostic layout core. Four adapters. Zero dependencies.
   />
 </picture>
 
-<!-- Package -->
+**Install**
 
-[![npm version](https://img.shields.io/npm/v/masonry-snap-grid-layout?color=6366f1&labelColor=1e1b4b&style=flat-square)](https://www.npmjs.com/package/masonry-snap-grid-layout)
-[![npm downloads](https://img.shields.io/npm/dm/masonry-snap-grid-layout?color=6366f1&labelColor=1e1b4b&style=flat-square)](https://www.npmjs.com/package/masonry-snap-grid-layout)
-[![jsDelivr hits](https://data.jsdelivr.com/v1/package/npm/masonry-snap-grid-layout/badge)](https://www.jsdelivr.com/package/npm/masonry-snap-grid-layout)
-[![minzipped size](https://img.shields.io/bundlephobia/minzip/masonry-snap-grid-layout?color=6366f1&labelColor=1e1b4b&style=flat-square&label=minzipped)](https://bundlephobia.com/package/masonry-snap-grid-layout)
+```bash
+npm install masonry-snap-grid-layout
+```
 
-<!-- Quality -->
+**☕ Support the project**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/khachatryan-dev/masonry-snap-grid-layout/publish.yml?style=flat-square&labelColor=1e1b4b&color=6366f1&label=CI)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/actions)
-[![Zero dependencies](https://img.shields.io/badge/dependencies-0-6366f1?style=flat-square&labelColor=1e1b4b)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/package.json)
-[![TypeScript](https://img.shields.io/badge/TypeScript-first-6366f1?style=flat-square&labelColor=1e1b4b&logo=typescript&logoColor=white)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/tsconfig.json)
-[![Socket](https://badge.socket.dev/npm/package/masonry-snap-grid-layout/1.3.0?style=flat-square&labelColor=1e1b4b&logo=socket&logoColor=white&color=6366f1)](https://socket.dev/npm/package/masonry-snap-grid-layout)
-[![License: MIT](https://img.shields.io/badge/license-MIT-6366f1?style=flat-square&labelColor=1e1b4b)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/LICENSE)
+If this saved you time, consider supporting ongoing maintenance:
 
-<br />
-
-**Try it**
-
-[![Vanilla JS Sandbox](https://img.shields.io/badge/%E2%96%B6%20Vanilla%20JS-sandbox-f7df1e?style=for-the-badge)](https://codesandbox.io/p/sandbox/l9xl7s)
-[![React Sandbox](https://img.shields.io/badge/%E2%96%B6%20React-sandbox-61dafb?style=for-the-badge)](https://codesandbox.io/p/sandbox/rgxsxp)
-[![Vue 3 Sandbox](https://img.shields.io/badge/%E2%96%B6%20Vue%203-sandbox-42b883?style=for-the-badge)](https://codesandbox.io/p/devbox/r58pdw)
-
-[![Run the examples locally](https://img.shields.io/badge/%E2%9A%99%20All%20four%20frameworks-run%20locally-6366f1?style=for-the-badge&labelColor=1e1b4b)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/tree/main/examples)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=000)](https://buymeacoffee.com/arkhachats)
 
 </div>
 
@@ -81,10 +92,23 @@ for very large lists (against the page or any scrollable panel), **responsive co
 breakpoints**, **server-side rendering** for Next.js and Nuxt, and **keyed
 reconciliation** so reordering or filtering a list does not scramble it.
 
+### Pick your stack
+
+| Stack      | Import                             | Jump to                        |
+| ---------- | ---------------------------------- | ------------------------------ |
+| React      | `masonry-snap-grid-layout/react`   | [React example](#react)        |
+| Vue 3      | `masonry-snap-grid-layout/vue`     | [Vue example](#vue-3)          |
+| Angular    | `masonry-snap-grid-layout/angular` | [Angular example](#angular)    |
+| Vanilla JS | `masonry-snap-grid-layout`         | [Vanilla example](#vanilla-js) |
+
+> **New here?** Install once, import the stylesheet once, then use the adapter for your
+> framework. Columns, image relayout, SSR, and virtualization are all opt-in.
+
 ---
 
 ## Table of Contents
 
+- [Overview](#overview)
 - [Why this library](#why-this-library)
 - [Features](#features)
 - [Installation](#installation)
@@ -106,6 +130,7 @@ reconciliation** so reordering or filtering a list does not scramble it.
 - [Testing](#testing)
 - [Upgrading](#upgrading)
 - [FAQ](#faq)
+- [For AI Agents](#for-ai-agents)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -123,10 +148,15 @@ reconciliation** so reordering or filtering a list does not scramble it.
   entirely with `estimatedItemHeight`.
 - **SSR-first.** Items are present in the server-rendered HTML, so they are crawlable
   and painted before hydration.
-- **Small and dependency-free.** Roughly 5 kB gzipped including shared chunks, with a
-  size budget enforced in CI.
-- **Verified across every adapter.** 251 tests covering Vanilla, React, Vue, and
-  Angular, plus three separate typecheck passes — including a suite that renders in
+- **Small and dependency-free.** 2.85 kB (Vanilla), 3.67 kB (React), and 3.98 kB
+  (Vue) min+gzip, shared chunks included, with a 4.5 kB budget enforced in CI.
+- **Safe by default.** No runtime dependencies and no dynamic code execution in shipped
+  files — `eval()`, `Function()`, and string timers are rejected by
+  `npm run check:eval`.
+- **Packaging you can trust.** A committed lockfile, `npm ci`, a production-dependency
+  audit, `publint`, and type-resolution checks catch broken releases before they ship.
+- **Verified across every adapter.** 272 tests covering Vanilla, React, Vue, and
+  Angular, plus four separate typecheck passes — including a suite that renders in
   pure Node with no `window`, testing the real SSR path rather than a jsdom imitation.
 
 ---
@@ -148,6 +178,7 @@ reconciliation** so reordering or filtering a list does not scramble it.
 | **Animations**     | Smooth transitions         | GPU-composited CSS `transform` transitions on layout changes            |
 | **TypeScript**     | Fully typed                | Generic `<T>` for your data, typed props, slots, and events             |
 | **Zero deps**      | No dependencies            | Nothing to audit, nothing to update                                     |
+| **Security**       | No dynamic execution       | `eval()`, `Function()`, and string timers rejected by CI                |
 | **Frameworks**     | Multi-framework            | Vanilla JS · React · Vue 3 · Angular                                    |
 
 ---
@@ -825,9 +856,9 @@ engines — you simply get a static layout. Server-side rendering touches neithe
 
 | Entry                                | Contents                                 | min+gzip               | min+brotli |
 | ------------------------------------ | ---------------------------------------- | ---------------------- | ---------- |
-| `masonry-snap-grid-layout`           | Vanilla JS class + TypeScript types      | **2.8 kB**             | 2.5 kB     |
-| `masonry-snap-grid-layout/react`     | React component                          | **3.6 kB**             | 3.2 kB     |
-| `masonry-snap-grid-layout/vue`       | Vue 3 component                          | **3.8 kB**             | 3.4 kB     |
+| `masonry-snap-grid-layout`           | Vanilla JS class + TypeScript types      | **2.85 kB**            | 2.56 kB    |
+| `masonry-snap-grid-layout/react`     | React component                          | **3.67 kB**            | 3.32 kB    |
+| `masonry-snap-grid-layout/vue`       | Vue 3 component                          | **3.98 kB**            | 3.62 kB    |
 | `masonry-snap-grid-layout/angular`   | Angular standalone component (TS source) | compiled by your build | —          |
 | `masonry-snap-grid-layout/style.css` | Required stylesheet                      | **0.3 kB**             | 0.2 kB     |
 
@@ -883,8 +914,8 @@ the Angular component is generic over `T`.
 - **GPU compositing** via `will-change: transform` on layout items.
 - **Bounded DOM** through virtualization, with `estimatedItemHeight` avoiding the
   initial full mount.
-- **Small.** 3.6 kB min+gzip for the React entry including shared chunks, with a budget
-  enforced in CI. See [Package Exports](#package-exports) for every entry point.
+- **Small.** 3.67 kB min+gzip for the React entry including shared chunks, with a 4.5 kB
+  budget enforced in CI. See [Package Exports](#package-exports) for every entry point.
 
 ---
 
@@ -930,16 +961,17 @@ use and the resolved layout from `onLayout`:
 | **Vue 3**      | Feature parity with React, via the scoped slot and the `@layout` event.                                                           |
 | **Angular**    | Uses the standalone `MasonrySnapGridComponent`, so every control is a plain `@Input`. Virtualization is not available in Angular. |
 
-> The hosted CodeSandbox links above are convenient but may lag behind this repo, since
-> they pull the published package. The apps in `examples/` are the version-matched
-> reference.
+> The examples in this section are the version-matched reference for the current
+> repository; hosted sandboxes may lag behind because they pull the published package.
 
 ---
 
 ## Testing
 
-**251 tests** across Vitest, Testing Library, Vue Test Utils, and direct Angular
-lifecycle tests — every adapter is covered.
+**272 tests** across Vitest, Testing Library, Vue Test Utils, and direct Angular
+lifecycle tests — every adapter is covered. `npm run test:coverage` enforces 98%
+line, statement, and function thresholds (94% branches); current coverage is
+**99.4% statements**.
 
 | Area                     | Covers                                                                                      |
 | ------------------------ | ------------------------------------------------------------------------------------------- |
@@ -959,12 +991,16 @@ lifecycle tests — every adapter is covered.
 
 ```bash
 npm test                  # run all tests
+npm run test:coverage     # tests + coverage thresholds
 npm run typecheck         # core + React, Angular, and Vue SFC compilers
 npm run lint              # ESLint, zero warnings tolerated
 npm run format:check      # Prettier
 npm run size              # gzipped bundle budget per entry point
 npm run check:arch        # layer boundaries and import cycles
+npm run check:eval        # no dynamic code execution in shipped files
 npm run check:package     # packs the tarball and verifies every export resolves
+npm run check:publint     # package metadata and file layout
+npm run check:types       # packed ESM type resolution (attw)
 npm run build             # full production build
 npm run verify            # everything above, in the order CI runs it
 ```
@@ -983,6 +1019,12 @@ cannot pass vacuously.
 ---
 
 ## Upgrading
+
+### 1.3.x → 1.4.0
+
+A drop-in upgrade — **no breaking changes and no new required options**. This release
+adds AI-discovery docs to the package and trims the runtime output slightly; layout
+behavior and every adapter's public API are unchanged. The stylesheet remains required.
 
 ### 1.2.x → 1.3.0
 
@@ -1096,6 +1138,29 @@ Yes. Items are absolutely positioned, but the DOM order always matches your `ite
 array, so tab order and screen-reader order follow your data rather than the visual
 packing. As with any masonry layout, visual left-to-right order may differ from DOM
 order once columns pack unevenly.
+
+---
+
+## For AI Agents
+
+This package ships machine-readable guidance for coding assistants and LLM-based
+tooling. Start here instead of inferring the API from examples:
+
+| Resource                                         | Purpose                                                           |
+| ------------------------------------------------ | ----------------------------------------------------------------- |
+| [`llms.txt`](./llms.txt)                         | Short index of canonical docs, install commands, and constraints. |
+| [`llms-full.txt`](./llms-full.txt)               | Full API reference in one file, generated from the docs.          |
+| [`docs/ai/SKILL.md`](./docs/ai/SKILL.md)         | Step-by-step integration playbook in Agent Skills format.         |
+| [`docs/ai/catalog.json`](./docs/ai/catalog.json) | Machine-readable option defaults and adapter support matrix.      |
+| [`AGENTS.md`](./AGENTS.md)                       | Rules for making changes inside this repository.                  |
+
+These files are also published in the npm tarball, so assistants reading
+`node_modules/masonry-snap-grid-layout` can find the same guidance offline.
+
+> **Key constraints for generated code:** import the stylesheet once; pass a stable
+> `getItemKey` whenever items can be reordered, filtered, or appended; use
+> `layoutMode="js"` when you rely on animations or virtualization; virtualization is
+> available in React and Vue only.
 
 ---
 
