@@ -1,0 +1,47 @@
+name: Feature request
+description: Suggest a new capability, option or adapter improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do that is currently hard or impossible?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: API shape, if you have one in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds or other approaches you tried.
+    validations:
+      required: false
+  - type: dropdown
+    id: adapter
+    attributes:
+      label: Affected adapters
+      description: Select the adapter(s) that would use this feature.
+      multiple: true
+      options:
+        - Vanilla JS
+        - React
+        - Vue 3
+        - Angular
+        - Core / all
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Examples, mockups or links.
+    validations:
+      required: false

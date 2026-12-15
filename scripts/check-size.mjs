@@ -11,7 +11,8 @@
  * by roughly 40%. It is also the figure bundlephobia's badge reports, so the
  * README and the badge cannot disagree.
  *
- * Budgets are deliberately generous — this catches regressions, not bytes.
+ * Budgets are tight enough to catch regressions while leaving room for small,
+ * intentional additions — not so tight that a harmless byte costs a CI failure.
  */
 import { readFile, stat } from "fs/promises";
 import { gzipSync, brotliCompressSync, constants } from "zlib";
@@ -24,10 +25,10 @@ const dist = join(root, "dist");
 
 /** Minified + gzipped byte budget per entry, including its shared chunks. */
 const BUDGETS = {
-  "index.js": 6 * 1024,
-  "react/index.js": 6 * 1024,
-  "vue/index.js": 6 * 1024,
-  "style.css": 2 * 1024,
+  "index.js": 4.5 * 1024,
+  "react/index.js": 4.5 * 1024,
+  "vue/index.js": 4.5 * 1024,
+  "style.css": 1 * 1024,
 };
 
 /** Follow relative `import`/`export … from` specifiers transitively. */

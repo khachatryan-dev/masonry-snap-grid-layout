@@ -1,0 +1,175 @@
+{
+  "name": "masonry-snap-grid-layout",
+  "version": "1.4.0",
+  "description": "Masonry grid layout for React, Vue 3, Angular, and Vanilla JS. Pinterest-style responsive image gallery with scroll virtualization, SSR support for Next.js and Nuxt, automatic relayout on image load, and responsive column breakpoints. Zero dependencies, TypeScript-first.",
+  "license": "MIT",
+  "homepage": "https://github.com/khachatryan-dev/masonry-snap-grid-layout#readme",
+  "repository": "git+https://github.com/khachatryan-dev/masonry-snap-grid-layout.git",
+  "install": {
+    "command": "npm install masonry-snap-grid-layout",
+    "stylesheet": "import \"masonry-snap-grid-layout/style.css\";",
+    "peerDependencies": "Optional: install only react, vue or @angular/core that you use."
+  },
+  "exports": {
+    "vanilla": "masonry-snap-grid-layout",
+    "react": "masonry-snap-grid-layout/react",
+    "vue": "masonry-snap-grid-layout/vue",
+    "angular": "masonry-snap-grid-layout/angular",
+    "css": "masonry-snap-grid-layout/style.css"
+  },
+  "adapters": [
+    {
+      "id": "vanilla",
+      "entry": "masonry-snap-grid-layout",
+      "framework": "none",
+      "virtualization": false,
+      "note": "Imperative class with updateItems(), setOptions(), refresh(), destroy()."
+    },
+    {
+      "id": "react",
+      "entry": "masonry-snap-grid-layout/react",
+      "framework": "React >=18",
+      "virtualization": true,
+      "note": "renderItem returns ReactNode; scrollContainer accepts a ref."
+    },
+    {
+      "id": "vue",
+      "entry": "masonry-snap-grid-layout/vue",
+      "framework": "Vue >=3",
+      "virtualization": true,
+      "note": "Typed default slot; @layout event; refresh() via template ref."
+    },
+    {
+      "id": "angular",
+      "entry": "masonry-snap-grid-layout/angular",
+      "framework": "Angular >=17",
+      "virtualization": false,
+      "note": "Standalone component; renderItem returns an HTMLElement; wraps the vanilla engine."
+    }
+  ],
+  "constraints": [
+    "Import the stylesheet once in every framework.",
+    "Pass getItemKey when items can be reordered, filtered or prepended; index keys reuse the wrong node and cached height.",
+    "Set layoutMode to 'js' when animations or virtualization matter: native CSS masonry is experimental and cannot animate or virtualize.",
+    "Virtualization exists in React and Vue only.",
+    "estimatedItemHeight avoids the initial full mount for very large lists.",
+    "SSR renders items in a plain CSS grid, then hydration applies masonry positions once; set animate={false} to make that handoff instant.",
+    "Images need no imagesLoaded helper: per-item observers and image load/error listeners trigger relayout automatically."
+  ],
+  "options": [
+    {
+      "name": "items",
+      "type": "T[]",
+      "required": true,
+      "default": null,
+      "description": "Data items to render."
+    },
+    {
+      "name": "renderItem",
+      "type": "(item: T, index: number) => HTMLElement | ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Returns the element for each item; React uses JSX and Vue uses a slot instead."
+    },
+    {
+      "name": "layoutMode",
+      "type": "'auto' | 'js'",
+      "default": "auto",
+      "description": "Native CSS masonry when supported, otherwise the JS engine."
+    },
+    {
+      "name": "gutter",
+      "type": "number",
+      "default": 16,
+      "description": "Gap between items in pixels."
+    },
+    {
+      "name": "minColWidth",
+      "type": "number",
+      "default": 250,
+      "description": "Minimum column width in pixels; derives the column count."
+    },
+    {
+      "name": "columns",
+      "type": "number | Record<number, number>",
+      "default": null,
+      "description": "Fixed count or mobile-first map of minimum container width to columns; overrides minColWidth."
+    },
+    {
+      "name": "animate",
+      "type": "boolean",
+      "default": true,
+      "description": "Smooth transform transitions in JS mode."
+    },
+    {
+      "name": "transitionDuration",
+      "type": "number",
+      "default": 400,
+      "description": "Transition length in milliseconds, JS mode only."
+    },
+    {
+      "name": "observeItemResize",
+      "type": "boolean",
+      "default": true,
+      "description": "Relayout when an item's own size changes."
+    },
+    {
+      "name": "watchImages",
+      "type": "boolean",
+      "default": true,
+      "description": "Listen for load/error on images inside items."
+    },
+    {
+      "name": "estimatedItemHeight",
+      "type": "number",
+      "default": null,
+      "description": "Height assumed before measurement; enables clipped first render for large lists."
+    },
+    {
+      "name": "getItemKey",
+      "type": "(item: T, index: number) => string | number",
+      "default": "index",
+      "description": "Stable item identity across reorders and appends."
+    },
+    {
+      "name": "onLayout",
+      "type": "(info: LayoutInfo) => void",
+      "default": null,
+      "description": "Called after each layout pass with columnCount, columnWidth, containerHeight, itemCount and engine."
+    },
+    {
+      "name": "virtualize",
+      "type": "boolean",
+      "default": false,
+      "description": "React and Vue only: keep only visible items and overscan in the DOM."
+    },
+    {
+      "name": "overscan",
+      "type": "number",
+      "default": 300,
+      "description": "Extra pixels above and below the viewport when virtualizing."
+    },
+    {
+      "name": "scrollContainer",
+      "type": "HTMLElement | RefObject | Window | () => ...",
+      "default": "window",
+      "description": "React and Vue only: scrolling viewport to virtualize against."
+    }
+  ],
+  "layoutInfo": {
+    "columnCount": "number",
+    "columnWidth": "number",
+    "containerHeight": "number",
+    "itemCount": "number",
+    "engine": "'css' | 'js'"
+  },
+  "docs": {
+    "index": "https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/llms.txt",
+    "full": "https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/llms-full.txt",
+    "skill": "https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/docs/ai/SKILL.md",
+    "catalog": "https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/docs/ai/catalog.json",
+    "readme": "https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/README.md",
+    "architecture": "https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/ARCHITECTURE.md",
+    "agents": "https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/AGENTS.md"
+  }
+}

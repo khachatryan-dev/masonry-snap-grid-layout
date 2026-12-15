@@ -68,6 +68,7 @@ export function computeLayout(params: ComputeLayoutParams): LayoutResult {
 
   const colHeights = new Array<number>(columnCount).fill(0);
   const positions: ItemPosition[] = [];
+  let tallestColumn = 0;
 
   for (let i = 0; i < count; i++) {
     // Shortest column, leftmost on a tie.
@@ -89,11 +90,14 @@ export function computeLayout(params: ComputeLayoutParams): LayoutResult {
     const h = heights[i];
     colHeights[col] +=
       (typeof h === "number" && h > 0 ? h : fallbackHeight) + gutter;
+
+    // Track the tallest column while placing instead of scanning the array
+    // again with `Math.max(...colHeights)` — one less pass per layout.
+    if (colHeights[col] > tallestColumn) tallestColumn = colHeights[col];
   }
 
   // Subtract the trailing gutter to get true content height.
-  const containerHeight =
-    count > 0 ? Math.max(0, Math.max(...colHeights) - gutter) : 0;
+  const containerHeight = count > 0 ? Math.max(0, tallestColumn - gutter) : 0;
 
   return { positions, containerHeight, columnCount, columnWidth };
 }

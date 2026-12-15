@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import vue from "@vitejs/plugin-vue";
 import path from "path";
@@ -27,5 +27,20 @@ export default defineConfig({
     sourcemap: false,
     minify: false,
     emptyOutDir: true,
+  },
+  test: {
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "json-summary"],
+      reportsDirectory: "coverage",
+      include: ["src/**/*.{ts,tsx,vue}"],
+      exclude: ["src/**/*.d.ts"],
+      thresholds: {
+        lines: 98,
+        statements: 98,
+        functions: 98,
+        branches: 94,
+      },
+    },
   },
 });

@@ -1,0 +1,61 @@
+name: Bug report
+description: Report incorrect layout, rendering, SSR or adapter behavior
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please check the FAQ in the README first —
+        overlap after images load is expected to self-heal.
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: "1.4.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: adapter
+    attributes:
+      label: Adapter
+      options:
+        - Vanilla JS
+        - React
+        - Vue 3
+        - Angular
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Expected behavior versus actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: A short code sample or a link to a sandbox/repository.
+      render: tsx
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Node version, browser, OS, framework version.
+      placeholder: "Node 20, Chrome 126, React 18.3"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I imported `masonry-snap-grid-layout/style.css`
+          required: false
+        - label: I searched existing issues for this problem
+          required: true

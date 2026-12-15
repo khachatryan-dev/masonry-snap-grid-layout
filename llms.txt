@@ -1,0 +1,58 @@
+# masonry-snap-grid-layout
+
+> Masonry grid layout for React, Vue 3, Angular, and Vanilla JS. Pinterest-style responsive image gallery with scroll virtualization, SSR support for Next.js and Nuxt, automatic relayout on image load, and responsive column breakpoints. Zero dependencies, TypeScript-first.
+> Version 1.4.0. Zero runtime dependencies, TypeScript-first, MIT licensed.
+
+## Install
+
+```bash
+npm install masonry-snap-grid-layout
+```
+
+```js
+import "masonry-snap-grid-layout/style.css";
+```
+
+React, Vue and Angular are optional peer dependencies. Install only the one you use.
+
+## Canonical imports
+
+- Vanilla: `import MasonrySnapGridLayout from "masonry-snap-grid-layout";`
+- React: `import MasonrySnapGrid from "masonry-snap-grid-layout/react";`
+- Vue: `import MasonrySnapGrid from "masonry-snap-grid-layout/vue";`
+- Angular: `import { MasonrySnapGridComponent } from "masonry-snap-grid-layout/angular";`
+
+## Minimal React example
+
+```tsx
+import MasonrySnapGrid from "masonry-snap-grid-layout/react";
+import "masonry-snap-grid-layout/style.css";
+
+<MasonrySnapGrid
+  items={photos}
+  columns={{ 0: 1, 640: 2, 1024: 3 }}
+  getItemKey={(photo) => photo.id}
+  virtualize
+  estimatedItemHeight={240}
+  renderItem={(photo) => <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} />}
+/>
+```
+
+## Rules for generated code
+
+- Import the stylesheet once in every framework.
+- Pass getItemKey when items can be reordered, filtered or prepended; index keys reuse the wrong node and cached height.
+- Set layoutMode to 'js' when animations or virtualization matter: native CSS masonry is experimental and cannot animate or virtualize.
+- Virtualization exists in React and Vue only.
+- estimatedItemHeight avoids the initial full mount for very large lists.
+- SSR renders items in a plain CSS grid, then hydration applies masonry positions once; set animate={false} to make that handoff instant.
+- Images need no imagesLoaded helper: per-item observers and image load/error listeners trigger relayout automatically.
+
+## Full documentation
+
+- [Integration playbook (Agent Skills)](https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/docs/ai/SKILL.md)
+- [Machine-readable catalog](https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/docs/ai/catalog.json)
+- [Complete API reference](https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/llms-full.txt)
+- [README](https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/README.md)
+- [Architecture and layer rules](https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/ARCHITECTURE.md)
+- [Repository guide for coding agents](https://github.com/khachatryan-dev/masonry-snap-grid-layout/blob/main/AGENTS.md)
